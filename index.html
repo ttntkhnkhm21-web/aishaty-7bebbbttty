@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🎄🤍</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.25), transparent 40%),
+    linear-gradient(135deg, #0b1d26, #132f3a, #1b3f4a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 35px;
+  text-align: center;
+  width: 85%;
+  max-width: 440px;
+  box-shadow: 0 35px 70px rgba(0,0,0,0.35);
+  z-index: 2;
+}
+
+h1 {
+  color: #c7a24b;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #2c2c2c;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+audio {
+  margin-top: 25px;
+  width: 100%;
+}
+
+/* عناصر متحركة */
+.fall {
+  position: fixed;
+  top: -30px;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+.rise {
+  position: fixed;
+  bottom: -30px;
+  animation: rise linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(115vh); }
+}
+
+@keyframes rise {
+  to { transform: translateY(-130vh) translateX(120px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎄 Merry Christmas 🤍</h1>
+
+  <p>
+    لعيوشتي حبيبة قلبي  
+    وقبل الكل إنتِ ❤️  
+    <br><br>
+    بهالمناسبة الجميلة  
+    أحب أهديك هالأغنية  
+    لأنك دنيتي ونبضي  
+    وكل سنة وإنتِ بقلبي 💋
+  </p>
+
+  <!-- الصوت -->
+  <audio controls preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+// ❄️ ثلج كثيف
+for (let i = 0; i < 120; i++) {
+  let snow = document.createElement("div");
+  snow.className = "fall";
+  snow.innerHTML = "❄️";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  snow.style.fontSize = (Math.random() * 16 + 10) + "px";
+  document.body.appendChild(snow);
+}
+
+// ❤️ قلوب
+for (let i = 0; i < 40; i++) {
+  let heart = document.createElement("div");
+  heart.className = "rise";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  heart.style.fontSize = (Math.random() * 16 + 14) + "px";
+  document.body.appendChild(heart);
+}
+
+// 💋 بوس
+for (let i = 0; i < 25; i++) {
+  let kiss = document.createElement("div");
+  kiss.className = "rise";
+  kiss.innerHTML = "💋";
+  kiss.style.left = Math.random() * 100 + "vw";
+  kiss.style.animationDuration = (Math.random() * 6 + 6) + "s";
+  kiss.style.fontSize = (Math.random() * 18 + 16) + "px";
+  document.body.appendChild(kiss);
+}
+</script>
+
+</body>
+</html>
